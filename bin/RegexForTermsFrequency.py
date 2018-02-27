@@ -12,11 +12,14 @@ from pubsublogger import publisher
 from packages import lib_words
 from packages import Paste
 import os
+from os import environ
 import datetime
 import calendar
 import re
-
 from Helper import Process
+
+# Email notifications
+from NotificationHelper import *
 
 # Config Variables
 DICO_REFRESH_TIME = 60 #s
@@ -24,6 +27,7 @@ DICO_REFRESH_TIME = 60 #s
 BlackListTermsSet_Name = "BlackListSetTermSet"
 TrackedTermsSet_Name = "TrackedSetTermSet"
 TrackedRegexSet_Name = "TrackedRegexSet"
+
 top_term_freq_max_set_cardinality = 20 # Max cardinality of the terms frequences set
 oneDay = 60*60*24
 top_termFreq_setName_day = ["TopTermFreq_set_day_", 1]
@@ -86,8 +90,18 @@ if __name__ == "__main__":
                 if matched is not None: #there is a match
                     print('regex matched {}'.format(regex_str))
                     matched = matched.group(0)
+                    
                     # Add in Regex track set only if term is not in the blacklist
                     if matched not in server_term.smembers(BlackListTermsSet_Name):
+                        
+                        # Send a notification only when the member is in the set
+                        if matched in server_term.smembers(TrackedTermsNotificationEnabled_Name):
+                            
+                            # Send to every associated email adress
+                            for email in server_term.smembers(TrackedTermsNotificationEmailsPrefix_Name + matched):
+                                sendEmailNotification(email, matched)
+
+                        
                         set_name = 'regex_' + dico_regexname_to_redis[regex_str]
                         new_to_the_set = server_term.sadd(set_name, filename)
                         new_to_the_set = True if new_to_the_set == 1 else False

@@ -40,6 +40,7 @@ def search_base64(content, message, date):
         for b64 in base64_list:
             if len(b64) >= 40 :
                 decode = base64.b64decode(b64)
+                print(decode)
 
                 type = magic.from_buffer(decode, mime=True)
                 #print(type)
@@ -80,6 +81,7 @@ def search_base64(content, message, date):
                     # create hash metadata
                     serv_metadata.hset('metadata_hash:'+hash, 'estimated_type', type)
                     serv_metadata.sadd('hash_all_type', type)
+                    serv_metadata.sadd('hash_base64_all_type', type)
                     serv_metadata.zincrby('base64_type:'+type, date_key, 1)
 
                     save_base64_as_file(decode, type, hash, json_data, id)

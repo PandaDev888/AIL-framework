@@ -493,16 +493,19 @@ function removePopovers () {
 
 function showPopover (d) {
   $(this).popover({
-    title: d.name,
+    title: "<b><span id='tooltip-id-name-bar'></span></b>",
     placement: 'top',
     container: 'body',
     trigger: 'manual',
     html : true,
     content: function() {
-      return d.label +
-            "<br/>num: " + d3.format(",")(d.value ? d.value: d.y1 - d.y0); }
+      return "<span id='tooltip-id-label'></span>" +
+            "<br/>num: <span id='tooltip-id-value-bar'></span>"; }
   });
-  $(this).popover('show')
+  $(this).popover('show');
+  $("#tooltip-id-name-bar").text(d.name);
+  $("#tooltip-id-label").text(d.label);
+  $("#tooltip-id-value-bar").text(d3.format(",")(d.value ? d.value: d.y1 - d.y0));
 }
 
 chart.onResize = function () {
@@ -571,13 +574,16 @@ function draw_pie_chart(id, url_json, pie_on_click_url) {
 
 
 		function mouseovered_pie(d) {
+      //remove old content
+      $("#tooltip-id-name").remove();
+      $("#tooltip-id-value").remove();
 
 			// tooltip
 			var content;
 
-			content = "<b>"+d.data.name+"</b>"+"<br/>"+
+			content = "<b><span id='tooltip-id-name'></span></b><br/>"+
 								"<br/>"+
-								"<i>Decoded</i>: "+d.data.value+"<br/>"
+								"<i>Decoded</i>: <span id='tooltip-id-value'></span><br/>"
 
 			div_pie.transition()
 				.duration(200)
@@ -585,6 +591,9 @@ function draw_pie_chart(id, url_json, pie_on_click_url) {
 			div_pie.html(content)
 				.style("left", (d3.event.pageX) + "px")
 				.style("top", (d3.event.pageY - 28) + "px");
+
+      $("#tooltip-id-name").text(d.data.name);
+      $("#tooltip-id-value").text(d.data.value);
 		}
 
 		function mouseouted_pie() {

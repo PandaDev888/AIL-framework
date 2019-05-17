@@ -171,8 +171,8 @@
 								</div>
 								<div class="card-body text-center">
 									{% for encoding in list_hash_decoder %}
-									<button class="btn" disabled>
-										{{encoding['encoding']}} <span class="badge">{{encoding['nb_seen']}}</span>
+									<button class="btn btn-outline-dark" disabled>
+										{{encoding['encoding']}} <span class="badge badge-dark">{{encoding['nb_seen']}}</span>
 									</button>
 									{% endfor %}
 								</div>
@@ -398,8 +398,7 @@ d3.json(url)
 	node.append('text')
 		  .attr('text-anchor', 'middle')
 		  .attr('dominant-baseline', 'central')
-		  .attr("class", "graph_node_icon")
-    	.attr('font-family', 'FontAwesome')
+		  .attr("class", "graph_node_icon fa")
     	.attr('font-size', '8px' )
 			.attr('pointer-events', 'none')
     	.text(function(d) {
@@ -475,24 +474,36 @@ function mouseovered(d) {
 var content;
 
 if(d.hash == true){
-	content = "<b>"+d.id+"</b>"+"<br/>"+
+	content = "<b><span id='tooltip-id-name'></span></b><br/>"+
 						"<br/>"+
-						"<i>First seen</i>: "+d.first_seen+"<br/>"+
-						"<i>Last seen</i>: "+d.last_seen+"<br/>"+
-						"<i>nb_seen_in_paste</i>: "+d.nb_seen_in_paste+"<br/>"+
-						"<i>Size (kb)</i>: "+d.size+"<br/>"+
-						"<br/>"+
-						"<i>Estimated type</i>: "+d.estimated_type;
-} else {
-	content = "<b>"+d.id+"</b>"+"<br/>";
-}
+						"<i>First seen</i>: <span id='tooltip-id-first_seen'></span><br/>"+
+						"<i>Last seen</i>: <span id='tooltip-id-last_seen'></span><br/>"+
+						"<i>nb_seen</i>: <span id='tooltip-id-nb_seen'></span>";
 
 	div.transition()
-		.duration(200)
-		.style("opacity", .9);
+		 .duration(200)
+				.style("opacity", .9);
 	div.html(content)
-		.style("left", (d3.event.pageX) + "px")
-		.style("top", (d3.event.pageY - 28) + "px");
+		 .style("left", (d3.event.pageX) + "px")
+		 .style("top", (d3.event.pageY - 28) + "px");
+
+	$("#tooltip-id-name").text(d.id);
+	$("#tooltip-id-first_seen").text(d.first_seen);
+	$("#tooltip-id-last_seen").text(d.last_seen);
+	$("#tooltip-id-nb_seen").text(d.nb_seen_in_paste);
+
+} else {
+	content = "<b><span id='tooltip-id-name'></span></b><br/>";
+
+	div.transition()
+		 .duration(200)
+				.style("opacity", .9);
+	div.html(content)
+		 .style("left", (d3.event.pageX) + "px")
+		 .style("top", (d3.event.pageY - 28) + "px");
+
+	$("#tooltip-id-name").text(d.id);
+}
 
 	//links
 	/*link.style("stroke-opacity", function(o) {

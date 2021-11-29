@@ -103,13 +103,8 @@
 <script>
 $(document).ready(function(){
 	$('#nav_sync').removeClass("text-muted");
-	$("#nav_ail_servers").addClass("active");
-	$("#div_register_key").hide();
+	$("#navsync_queues").addClass("active");
 
-
-	$('#register_key').on("change", function () {
-		register_key_input_controler();
-	});
 });
 
 function toggle_sidebar(){
@@ -129,8 +124,6 @@ function toggle_sidebar(){
 function SubmitCreateQueue() {
 	var tags = ltags.getValue();
 	var tagsgalaxy = ltagsgalaxies.getValue();
-	console.log(tags);
-	console.log(tagsgalaxy);
 	$('#ltags').val(tags);
 	$('#ltagsgalaxies').val(tagsgalaxy);
 	return true;

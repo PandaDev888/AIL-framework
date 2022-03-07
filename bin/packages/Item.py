@@ -26,7 +26,7 @@ import Decoded
 import Screenshot
 import Username
 
-from ail_objects import AbstractObject
+from objects.abstract_object import AbstractObject
 from item_basic import *
 
 config_loader = ConfigLoader.ConfigLoader()

@@ -51,7 +51,7 @@
 								<th>Total sent</th>
 								<th>Balance</th>
 								<th>Inputs address seen in AIL</th>
-								<th>Ouputs address seen in AIL</th>
+								<th>Outputs address seen in AIL</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -62,12 +62,12 @@
 								<td>{{ dict_object["metadata_card"]["related_btc"]["final_balance"] }}</td>
 								<td>
 									{% for btc_addr in dict_object["metadata_card"]["related_btc"]["btc_in"] %}
-										<a target="_blank" href="{{ url_for('correlation.show_correlation') }}?object_type=cryptocurrency&type_id=bitcoin&correlation_id={{ btc_addr }}&correlation_objects=paste">{{ btc_addr }}</a>
+										<a target="_blank" href="{{ url_for('correlation.show_correlation') }}?type=cryptocurrency&subtype=bitcoin&id={{ btc_addr }}">{{ btc_addr }}</a>
 									{% endfor %}
 								</td>
 								<td>
 									{% for btc_addr in dict_object["metadata_card"]["related_btc"]["btc_out"] %}
-										<a target="_blank" href="{{ url_for('correlation.show_correlation') }}?object_type=cryptocurrency&type_id=bitcoin&correlation_id={{ btc_addr }}&correlation_objects=paste">{{ btc_addr }}</a>
+										<a target="_blank" href="{{ url_for('correlation.show_correlation') }}?type=cryptocurrency&subtype=bitcoin&id={{ btc_addr }}">{{ btc_addr }}</a>
 									{% endfor %}
 								</td>
 							</tr>
@@ -75,7 +75,7 @@
 					</table>
 				</div>
 			{% else %}
-				<a class="btn btn-secondary" href="{{ url_for('correlation.show_correlation') }}?object_type=cryptocurrency&type_id=bitcoin&correlation_id={{ dict_object['correlation_id'] }}&expand_card=True&correlation_objects=paste">Expand Bitcoin address</a>
+				<a class="btn btn-secondary" href="{{ url_for('correlation.show_correlation') }}?type=cryptocurrency&subtype=bitcoin&id={{ dict_object['correlation_id'] }}&related_btc=True">Expand Bitcoin address</a>
 			{% endif %}
 		{% endif %}
 

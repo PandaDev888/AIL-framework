@@ -29,7 +29,7 @@ bootstrap_label = ['primary', 'success', 'danger', 'warning', 'info']
 
 
 # ============ FUNCTIONS ============
-@objects_cookie_name.route("/objects/cookie-name", methods=['GET'])
+@objects_cookie_name.route("/objects/cookie-names", methods=['GET'])
 @login_required
 @login_read_only
 def objects_cookies_names():
